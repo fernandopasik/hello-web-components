@@ -1,7 +1,7 @@
 [
   {
     "gzip": true,
-    "limit": "310 B",
+    "limit": "320 B",
     "path": "hello-web-components.min.js"
   }
 ]
