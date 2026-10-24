@@ -13,13 +13,5 @@ export default {
     format: 'esm',
     sourcemap: true,
   },
-  plugins: [
-    minifyHTML(),
-    terser({
-      mangle: {
-        module: true,
-        properties: true,
-      },
-    }),
-  ],
+  plugins: [minifyHTML(), terser({ mangle: { module: true } })],
 };
