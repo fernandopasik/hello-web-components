@@ -23,13 +23,6 @@ lerna-debug.log*
 pnpm-lock.yaml
 yarn.lock
 
-# test files
-/coverage
-/blob-report/
-/playwright-report/
-/playwright/.cache/
-/test-results/
-
 # jekyll
 _site
 .jekyll-cache
@@ -37,6 +30,13 @@ _site
 # Storybook
 storybook-static
 debug-storybook.log
+
+# test files
+/coverage
+/blob-report/
+/playwright-report/
+/playwright/.cache/
+/test-results/
 
 # TypeScript cache
 *.tsbuildinfo
