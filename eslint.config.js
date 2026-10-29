@@ -5,24 +5,15 @@ import { createTypeScriptImportResolver } from 'eslint-import-resolver-typescrip
 import { createNodeResolver, flatConfigs as importConfigs } from 'eslint-plugin-import-x';
 import { configs as storybookConfigs } from 'eslint-plugin-storybook';
 import { configs as ymlConfigs } from 'eslint-plugin-yml';
-import { defineConfig } from 'eslint/config';
+import { defineConfig, includeIgnoreFile } from 'eslint/config';
 import globals from 'globals';
+import { fileURLToPath } from 'node:url';
 import { configs as tsConfigs } from 'typescript-eslint';
 
+const gitignorePath = fileURLToPath(new URL('.gitignore', import.meta.url));
+
 export default defineConfig([
-  {
-    ignores: [
-      'coverage/',
-      'hello-web-components.*',
-      'lib',
-      '_site',
-      '.jekyll-cache',
-      '/blob-report/',
-      '/playwright-report/',
-      '/playwright/.cache/',
-      '/test-results/',
-    ],
-  },
+  includeIgnoreFile(gitignorePath, { gitignoreResolution: true }),
   eslint.configs.all,
   tsConfigs.strictTypeChecked,
   tsConfigs.stylisticTypeChecked,
