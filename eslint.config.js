@@ -30,14 +30,14 @@ export default defineConfig([
   importConfigs.typescript,
   ...storybookConfigs['flat/recommended'],
   {
-    extends: [ymlConfigs.standard, ymlConfigs.prettier],
-    files: ['*.yaml', '*.yml'],
-  },
-  {
     ...css.configs.recommended,
     files: ['**/*.css'],
     language: 'css/css',
     plugins: { css },
+  },
+  {
+    extends: [ymlConfigs.standard, ymlConfigs.prettier],
+    files: ['*.yaml', '*.yml'],
   },
   {
     files: ['**/*.js', '**/*.ts'],
