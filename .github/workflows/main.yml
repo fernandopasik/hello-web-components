@@ -100,12 +100,6 @@ jobs:
           disable_search: true
           files: coverage/lcov.info
           token: ${{ secrets.CODECOV_TOKEN }}
-      - name: Upload Report
-        uses: actions/upload-artifact@v7
-        if: always()
-        with:
-          name: unit-test-results
-          path: unit-test-results.xml
 
   e2e-test:
     name: End-2-end Tests
