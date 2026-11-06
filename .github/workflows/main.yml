@@ -146,7 +146,8 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: bundle
-          path: hello-web-components.min.*
+          path: '*.min.js'
+          if-no-files-found: error
 
   size:
     name: Check Size
