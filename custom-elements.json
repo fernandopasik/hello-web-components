@@ -1,24 +1,24 @@
 {
-  "version": "1",
   "tags": [
     {
-      "name": "hello-world",
-      "path": "./src/lib/hello-world.ts",
       "attributes": [
         {
+          "default": "world",
           "name": "who",
-          "type": "string",
-          "default": "world"
+          "type": "string"
         }
       ],
+      "name": "hello-world",
+      "path": "./src/lib/hello-world.ts",
       "properties": [
         {
-          "name": "who",
           "attribute": "who",
-          "type": "string",
-          "default": "world"
+          "default": "world",
+          "name": "who",
+          "type": "string"
         }
       ]
     }
-  ]
+  ],
+  "version": "1"
 }
