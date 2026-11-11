@@ -52,12 +52,13 @@ jobs:
         uses: fernandopasik/actions/setup-node@main
       - name: Lint
         run: npm run lint -- --format junit -o lint-results.xml
-      - name: Upload Report
-        uses: actions/upload-artifact@v7
+      - name: Report Test Results
+        uses: dorny/test-reporter@v3
         if: always()
         with:
-          name: lint-results
+          name: Unit Tests Results
           path: lint-results.xml
+          reporter: java-junit
 
   check-types:
     name: Check Typescript Types
