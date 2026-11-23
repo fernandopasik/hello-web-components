@@ -5,6 +5,7 @@ import { createTypeScriptImportResolver } from 'eslint-import-resolver-typescrip
 import { createNodeResolver, flatConfigs as importConfigs } from 'eslint-plugin-import-x';
 import { configs as lit } from 'eslint-plugin-lit';
 import { configs as storybookConfigs } from 'eslint-plugin-storybook';
+import { configs as wc } from 'eslint-plugin-wc';
 import { configs as ymlConfigs } from 'eslint-plugin-yml';
 import { defineConfig, includeIgnoreFile } from 'eslint/config';
 import globals from 'globals';
@@ -35,6 +36,7 @@ export default defineConfig([
       lit['flat/recommended'],
       tsConfigs.strictTypeChecked,
       tsConfigs.stylisticTypeChecked,
+      wc['flat/recommended'],
     ],
     files: ['**/*.{js,ts}'],
     languageOptions: {
