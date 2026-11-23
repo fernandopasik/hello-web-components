@@ -3,6 +3,7 @@ import js from '@eslint/js';
 import prettier from 'eslint-config-prettier';
 import { createTypeScriptImportResolver } from 'eslint-import-resolver-typescript';
 import { createNodeResolver, flatConfigs as importConfigs } from 'eslint-plugin-import-x';
+import { configs as lit } from 'eslint-plugin-lit';
 import { configs as storybookConfigs } from 'eslint-plugin-storybook';
 import { configs as ymlConfigs } from 'eslint-plugin-yml';
 import { defineConfig, includeIgnoreFile } from 'eslint/config';
@@ -31,6 +32,7 @@ export default defineConfig([
       js.configs.all,
       importConfigs.recommended,
       importConfigs.typescript,
+      lit['flat/recommended'],
       tsConfigs.strictTypeChecked,
       tsConfigs.stylisticTypeChecked,
     ],
