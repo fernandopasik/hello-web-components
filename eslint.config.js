@@ -1,5 +1,5 @@
 import css from '@eslint/css';
-import eslint from '@eslint/js';
+import js from '@eslint/js';
 import prettier from 'eslint-config-prettier';
 import { createTypeScriptImportResolver } from 'eslint-import-resolver-typescript';
 import { createNodeResolver, flatConfigs as importConfigs } from 'eslint-plugin-import-x';
@@ -14,13 +14,13 @@ const gitignorePath = fileURLToPath(new URL('.gitignore', import.meta.url));
 
 export default defineConfig([
   includeIgnoreFile(gitignorePath, { gitignoreResolution: true }),
-  eslint.configs.all,
   ...storybookConfigs['flat/recommended'],
   {
-    ...css.configs.recommended,
+    extends: ['css/recommended'],
     files: ['**/*.css'],
     language: 'css/css',
     plugins: { css },
+    rules: { 'css/no-invalid-properties': ['error', { allowUnknownVariables: true }] },
   },
   {
     extends: [ymlConfigs.standard, ymlConfigs.prettier],
@@ -28,6 +28,7 @@ export default defineConfig([
   },
   {
     extends: [
+      js.configs.all,
       importConfigs.recommended,
       importConfigs.typescript,
       tsConfigs.strictTypeChecked,
@@ -35,15 +36,17 @@ export default defineConfig([
     ],
     files: ['**/*.{js,ts}'],
     languageOptions: {
-      globals: { ...globals.nodeBuiltin },
+      globals: { ...globals.browser },
       parserOptions: { projectService: true },
     },
     rules: {
       '@typescript-eslint/no-magic-numbers': ['error', { ignore: [-1, 0, 1, 2] }],
       '@typescript-eslint/prefer-readonly-parameter-types': 'off',
+      '@typescript-eslint/unbound-method': 'off',
+      'class-methods-use-this': ['error', { ignoreOverrideMethods: true }],
       'init-declarations': 'off',
       'max-lines': ['error', { max: 130, skipBlankLines: true, skipComments: true }],
-      'max-lines-per-function': ['error', { max: 24, skipBlankLines: true, skipComments: true }],
+      'max-lines-per-function': ['error', { max: 32, skipBlankLines: true, skipComments: true }],
       'max-statements': ['error', { max: 35 }],
       'no-magic-numbers': ['error', { ignore: [-1, 0, 1, 2] }],
       'no-plusplus': 'off',
