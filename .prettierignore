@@ -1,11 +1,12 @@
 .husky/_
-/LICENSE
-/coverage
-/hello-web-components.*
-/lib
-_site
 .jekyll-cache
+_site
+/coverage
 /blob-report/
 /playwright-report/
 /playwright/.cache/
 /test-results/
+
+# build and temp folders
+/hello-web-components.*
+/lib
